@@ -19,6 +19,8 @@ const imagePreviewCaption = document.querySelector("#image-preview-caption");
 const form = document.querySelector("#item-form");
 const formError = document.querySelector("#form-error");
 const saveButton = document.querySelector("#save-item-button");
+const mobileMenuToggle = document.querySelector("#mobile-menu-toggle");
+const primaryNavigation = document.querySelector("#primary-navigation");
 const items = [];
 let editingId = null;
 
@@ -341,8 +343,20 @@ document.querySelectorAll(".nav-filter").forEach((button) => {
         filterButton.removeAttribute("aria-current");
       }
     });
+    primaryNavigation.classList.remove("is-open");
+    mobileMenuToggle.setAttribute("aria-expanded", "false");
+    mobileMenuToggle.setAttribute("aria-label", "Abrir menú");
+    mobileMenuToggle.querySelector(".sr-only").textContent = "Abrir menú";
     renderItems();
   });
+});
+
+mobileMenuToggle.addEventListener("click", () => {
+  const isExpanded = mobileMenuToggle.getAttribute("aria-expanded") === "true";
+  mobileMenuToggle.setAttribute("aria-expanded", String(!isExpanded));
+  mobileMenuToggle.setAttribute("aria-label", isExpanded ? "Abrir menú" : "Cerrar menú");
+  mobileMenuToggle.querySelector(".sr-only").textContent = isExpanded ? "Abrir menú" : "Cerrar menú";
+  primaryNavigation.classList.toggle("is-open", !isExpanded);
 });
 
 form.querySelectorAll("input").forEach((input) => {

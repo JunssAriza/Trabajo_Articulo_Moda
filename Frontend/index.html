@@ -17,8 +17,20 @@
           <span class="brand-name">Estilo <strong>Urbano</strong></span>
         </a>
 
+        <button
+          class="mobile-menu-toggle"
+          id="mobile-menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-navigation"
+          aria-label="Abrir menú"
+        >
+          <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="sr-only">Abrir menú</span>
+        </button>
+
         <div class="sidebar-label">MENÚ</div>
-        <nav class="side-nav" aria-label="Navegación principal">
+        <nav class="side-nav" id="primary-navigation" aria-label="Navegación principal">
           <button class="nav-filter active" type="button" data-filter="all" aria-current="page">Colección</button>
           <button class="nav-filter" type="button" data-filter="available">En Exhibición</button>
           <button class="nav-filter" type="button" data-filter="unavailable">Sin Stock</button>
@@ -39,7 +51,7 @@
           <span class="breadcrumb">Tienda <span>/</span> Inventario</span>
           <div class="topbar-right">
             <span class="today-label" id="today-label"></span>
-            <span class="avatar" aria-label="Estilo Urbano">👩‍🦲</span>
+            <span class="avatar" aria-label="Estilo Urbano">⚇</span>
           </div>
         </header>
 
