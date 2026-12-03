@@ -80,7 +80,16 @@ button { cursor: pointer; }
 .breadcrumb span { padding: 0 5px; }
 .topbar-right { display: flex; align-items: center; gap: 12px; }
 .today-label { color: var(--muted); font-size: 12px; }
-.avatar { width: 29px; height: 29px; font-size: 11px; }
+.avatar { width: 34px; height: 34px; }
+.avatar svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
 
 .decoration-banner {
   display: grid;
