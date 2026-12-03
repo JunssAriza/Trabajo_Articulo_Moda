@@ -3,10 +3,12 @@ const configuredApiUrl =
   document.querySelector('meta[name="api-base-url"]')?.content?.trim();
 const API_BASE_URL =
   configuredApiUrl ||
-  (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
+  (window.location.hostname === "localhost" ||
+  window.location.hostname === "127.0.0.1"
     ? "http://127.0.0.1:8000"
     : "https://trabajo-articulo-moda.onrender.com");
 const PRENDAS_URL = `${API_BASE_URL}/prendas`;
+const API_ALIADO_URL = "https://bytestore-k82g.onrender.com/equipos";
 
 const productGrid = document.querySelector("#product-grid");
 const searchInput = document.querySelector("#search-input");
@@ -24,11 +26,14 @@ const primaryNavigation = document.querySelector("#primary-navigation");
 const items = [];
 let editingId = null;
 
-document.querySelector("#today-label").textContent = new Intl.DateTimeFormat("es-CO", {
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-}).format(new Date());
+document.querySelector("#today-label").textContent = new Intl.DateTimeFormat(
+  "es-CO",
+  {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  },
+).format(new Date());
 
 function getId(item) {
   return item._id ?? item.id;
@@ -99,7 +104,8 @@ function updateStats() {
   const available = items.filter((item) => item.en_exhibicion).length;
   document.querySelector("#total-count").textContent = items.length;
   document.querySelector("#available-count").textContent = available;
-  document.querySelector("#unavailable-count").textContent = items.length - available;
+  document.querySelector("#unavailable-count").textContent =
+    items.length - available;
 }
 
 function createActionButton(label, symbol, className, onClick) {
@@ -151,7 +157,9 @@ function createProductCard(item) {
 
   const status = document.createElement("span");
   status.className = `product-status${item.en_exhibicion ? "" : " unavailable"}`;
-  status.textContent = item.en_exhibicion ? "En exhibición" : "Fuera de exhibición";
+  status.textContent = item.en_exhibicion
+    ? "En exhibición"
+    : "Fuera de exhibición";
   art.append(status);
 
   const details = document.createElement("div");
@@ -176,8 +184,12 @@ function createProductCard(item) {
   const actions = document.createElement("div");
   actions.className = "product-actions";
   actions.append(
-    createActionButton("Editar prenda", "✎", "edit-button", () => openDialog(item)),
-    createActionButton("Eliminar prenda", "⌫", "delete-button", () => deleteItem(item)),
+    createActionButton("Editar prenda", "✎", "edit-button", () =>
+      openDialog(item),
+    ),
+    createActionButton("Eliminar prenda", "⌫", "delete-button", () =>
+      deleteItem(item),
+    ),
   );
   footer.append(price, actions);
   details.append(titleRow, size, footer);
@@ -191,7 +203,9 @@ function renderItems() {
   const sevenDaysAgo = new Date();
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
   const visibleItems = items.filter((item) => {
-    const matchesText = `${item.prenda} ${item.talla}`.toLocaleLowerCase("es").includes(query);
+    const matchesText = `${item.prenda} ${item.talla}`
+      .toLocaleLowerCase("es")
+      .includes(query);
     const itemDate = item.fecha_creacion ? new Date(item.fecha_creacion) : null;
     const matchesStatus =
       filter === "all" ||
@@ -212,7 +226,8 @@ function renderItems() {
     const message = document.createElement("p");
     if (items.length === 0) {
       title.textContent = "Tu colección empieza aquí";
-      message.textContent = "Agrega la primera prenda para verla en tu inventario.";
+      message.textContent =
+        "Agrega la primera prenda para verla en tu inventario.";
     } else {
       title.textContent = "No encontramos prendas";
       message.textContent = "Prueba con otra búsqueda o cambia el filtro.";
@@ -256,7 +271,9 @@ function openDialog(item = null) {
   form.elements.en_exhibicion.checked = true;
   formError.hidden = true;
   formError.textContent = "";
-  document.querySelector("#dialog-title").textContent = item ? "Editar prenda" : "Agregar prenda";
+  document.querySelector("#dialog-title").textContent = item
+    ? "Editar prenda"
+    : "Agregar prenda";
   saveButton.textContent = item ? "Guardar cambios" : "Guardar prenda";
 
   if (item) {
@@ -269,6 +286,76 @@ function openDialog(item = null) {
   dialog.showModal();
   form.elements.prenda.focus();
 }
+
+// =========================================================================
+// CONSUMO DE API EXTERNA (INTEROPERABILIDAD ENTRE SERVICIOS)
+// =========================================================================
+async function cargarServiciosAliados() { 
+    const contenedorAliados = document.getElementById("contenedor-aliados"); 
+    const estadoAliados = document.getElementById("estado-aliados"); 
+ 
+    if (!contenedorAliados || !estadoAliados) return; 
+ 
+    estadoAliados.style.display = "block"; 
+    estadoAliados.textContent = "Consultando catálogo en vivo del servidor aliado..."; 
+    contenedorAliados.innerHTML = ""; 
+ 
+    try { 
+        // Petición HTTP GET al servidor externo en Render 
+        const respuesta = await fetch(API_ALIADO_URL); 
+ 
+        // Validar que el servidor externo responda con código 200 OK 
+        if (!respuesta.ok) { 
+            throw new Error(`El servidor aliado respondió con estado HTTP ${respuesta.status}`); 
+        } 
+ 
+        const datosExternos = await respuesta.json(); 
+ 
+        // Validar si el aliado aún no tiene registros cargados 
+        if (!Array.isArray(datosExternos) || datosExternos.length === 0) { 
+            estadoAliados.textContent = "El servicio aliado está en línea, pero aún no tiene registros publicados."; 
+            return; 
+        } 
+ 
+        // Ocultar mensaje de carga si la respuesta fue exitosa 
+        estadoAliados.style.display = "none"; 
+ 
+        // Tomar máximo los primeros 4 registros del aliado para mostrar en vitrina 
+        const muestraAliados = datosExternos.slice(0, 4); 
+ 
+        muestraAliados.forEach((item) => { 
+            // IMPORTANTE: Reemplaza estas llaves por las que aparecen en el Swagger de tu aliado 
+            const titulo = item.equipo || "Servicio Aliado"; 
+            const detalle = item.especificaciones || "Disponible en red"; 
+            const valor = item.precio || ""; 
+            const imagen = item.imagen_url || "https://via.placeholder.com/300x180?text=Servicio+Aliado"; 
+ 
+            const tarjeta = document.createElement("article"); 
+            tarjeta.className = "card tarjeta-aliada"; 
+            tarjeta.innerHTML = ` 
+                <span class="etiqueta-origen">Aliado Externo</span> 
+                <img src="${imagen}" alt="${titulo}" class="card-img" 
+                     onerror="this.src='https://via.placeholder.com/300x180?text=Sin+Imagen'"> 
+                <div class="card-body"> 
+                    <h3>${titulo}</h3> 
+                    <p>${detalle}</p> 
+                    ${valor ? `<p class="precio"><strong>Valor:</strong> $${valor}</p>` : ""} 
+                </div> 
+            `; 
+            contenedorAliados.appendChild(tarjeta); 
+        }); 
+ 
+    } catch (error) { 
+        // Aislamiento de fallos: Si el servidor externo falla, la app propia NO se rompe 
+        console.error("Error de interoperabilidad con API aliada:", error); 
+        estadoAliados.style.display = "block"; 
+        estadoAliados.innerHTML = ` 
+            No fue posible cargar los servicios aliados en este momento  
+            (el servidor externo puede estar iniciando).  
+            <br><small>Detalle técnico: ${error.message}</small> 
+        `; 
+    } 
+} 
 
 function closeDialog() {
   form.reset();
@@ -292,10 +379,15 @@ async function saveItem(event) {
     imagen_url: formData.get("imagen_url").trim(),
     image_url: formData.get("imagen_url").trim(),
   };
-  const url = editingId ? `${PRENDAS_URL}/${encodeURIComponent(editingId)}` : PRENDAS_URL;
+  const url = editingId
+    ? `${PRENDAS_URL}/${encodeURIComponent(editingId)}`
+    : PRENDAS_URL;
 
   try {
-    await request(url, { method: editingId ? "PUT" : "POST", body: JSON.stringify(item) });
+    await request(url, {
+      method: editingId ? "PUT" : "POST",
+      body: JSON.stringify(item),
+    });
     closeDialog();
     await loadItems();
   } catch (error) {
@@ -309,19 +401,32 @@ async function saveItem(event) {
 async function deleteItem(item) {
   if (!window.confirm(`¿Eliminar "${item.prenda}" de tu inventario?`)) return;
   try {
-    await request(`${PRENDAS_URL}/${encodeURIComponent(getId(item))}`, { method: "DELETE" });
+    await request(`${PRENDAS_URL}/${encodeURIComponent(getId(item))}`, {
+      method: "DELETE",
+    });
     await loadItems();
   } catch (error) {
     showNotice(`No se pudo eliminar la prenda. ${error.message}`);
   }
 }
 
-document.querySelector("#add-item-button").addEventListener("click", () => openDialog());
-document.querySelector("#close-dialog-button").addEventListener("click", closeDialog);
-document.querySelector("#cancel-dialog-button").addEventListener("click", closeDialog);
-document.querySelector("#close-image-preview-button").addEventListener("click", () => {
-  imagePreviewDialog.close();
-});
+document
+  .querySelector("#add-item-button")
+  .addEventListener("click", () => openDialog());
+document
+  .querySelector("#close-dialog-button")
+  .addEventListener("click", closeDialog);
+document
+  .querySelector("#cancel-dialog-button")
+  .addEventListener("click", closeDialog);
+document
+  .querySelector("#close-image-preview-button")
+  .addEventListener("click", () => {
+    imagePreviewDialog.close();
+  });
+document
+  .querySelector("#btn-recargar-aliados")
+  .addEventListener("click", cargarServiciosAliados);
 imagePreviewDialog.addEventListener("click", (event) => {
   if (event.target === imagePreviewDialog) imagePreviewDialog.close();
 });
@@ -354,8 +459,13 @@ document.querySelectorAll(".nav-filter").forEach((button) => {
 mobileMenuToggle.addEventListener("click", () => {
   const isExpanded = mobileMenuToggle.getAttribute("aria-expanded") === "true";
   mobileMenuToggle.setAttribute("aria-expanded", String(!isExpanded));
-  mobileMenuToggle.setAttribute("aria-label", isExpanded ? "Abrir menú" : "Cerrar menú");
-  mobileMenuToggle.querySelector(".sr-only").textContent = isExpanded ? "Abrir menú" : "Cerrar menú";
+  mobileMenuToggle.setAttribute(
+    "aria-label",
+    isExpanded ? "Abrir menú" : "Cerrar menú",
+  );
+  mobileMenuToggle.querySelector(".sr-only").textContent = isExpanded
+    ? "Abrir menú"
+    : "Cerrar menú";
   primaryNavigation.classList.toggle("is-open", !isExpanded);
 });
 
@@ -363,3 +473,4 @@ form.querySelectorAll("input").forEach((input) => {
   input.disabled = true;
 });
 loadItems();
+cargarServiciosAliados();

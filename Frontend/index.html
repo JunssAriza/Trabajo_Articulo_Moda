@@ -13,7 +13,11 @@
     <div class="app-shell">
       <aside class="sidebar">
         <a class="brand" href="#" aria-label="Estilo Urbano, inicio">
-          <span class="brand-mark" role="img" aria-label="Logo de Estilo Urbano"></span>
+          <span
+            class="brand-mark"
+            role="img"
+            aria-label="Logo de Estilo Urbano"
+          ></span>
           <span class="brand-name">Estilo <strong>Urbano</strong></span>
         </a>
 
@@ -25,16 +29,42 @@
           aria-controls="primary-navigation"
           aria-label="Abrir menú"
         >
-          <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="menu-toggle-icon" aria-hidden="true"
+            ><span></span><span></span><span></span
+          ></span>
           <span class="sr-only">Abrir menú</span>
         </button>
 
         <div class="sidebar-label">MENÚ</div>
-        <nav class="side-nav" id="primary-navigation" aria-label="Navegación principal">
-          <button class="nav-filter active" type="button" data-filter="all" aria-current="page">Colección</button>
-          <button class="nav-filter" type="button" data-filter="available">En Exhibición</button>
-          <button class="nav-filter" type="button" data-filter="unavailable">Sin Stock</button>
-          <button class="nav-filter" type="button" data-filter="new">Nueva Prenda</button>
+        <nav
+          class="side-nav"
+          id="primary-navigation"
+          aria-label="Navegación principal"
+        >
+          <button
+            class="nav-filter active"
+            type="button"
+            data-filter="all"
+            aria-current="page"
+          >
+            Colección
+          </button>
+          <button class="nav-filter" type="button" data-filter="available">
+            En Exhibición
+          </button>
+          <button class="nav-filter" type="button" data-filter="unavailable">
+            Sin Stock
+          </button>
+          <button class="nav-filter" type="button" data-filter="new">
+            Nueva Prenda
+          </button>
+          <button class="nav-filter" type="button" data-filter="services">
+            <a
+              href="https://bytestore-tau.vercel.app/"
+              style="text-decoration: none"
+              >Servicios aliados</a
+            >
+          </button>
         </nav>
 
         <div class="sidebar-bottom">
@@ -42,7 +72,6 @@
             <span class="connection-dot" id="connection-dot"></span>
             <span id="connection-label">Conectando con la API…</span>
           </div>
-
         </div>
       </aside>
 
@@ -51,7 +80,11 @@
           <span class="breadcrumb">Tienda <span>/</span> Inventario</span>
           <div class="topbar-right">
             <span class="today-label" id="today-label"></span>
-            <span class="avatar" role="img" aria-label="Perfil de Estilo Urbano">
+            <span
+              class="avatar"
+              role="img"
+              aria-label="Perfil de Estilo Urbano"
+            >
               <svg viewBox="0 0 24 24" aria-hidden="true">
                 <circle cx="12" cy="8" r="3.25" />
                 <path d="M5.5 19a6.5 6.5 0 0 1 13 0" />
@@ -60,17 +93,25 @@
           </div>
         </header>
 
-        <section class="decoration-banner" aria-label="Imagen decorativa de SenaModa">
-
-        </section>
+        <section
+          class="decoration-banner"
+          aria-label="Imagen decorativa de SenaModa"
+        ></section>
 
         <section class="page-heading">
           <div>
             <p class="eyebrow">GESTIÓN DE TIENDA</p>
             <h1>Tu colección<span>.</span></h1>
-            <p class="page-description">Cada prenda, en su lugar. Gestiona tu inventario de forma sencilla.</p>
+            <p class="page-description">
+              Cada prenda, en su lugar. Gestiona tu inventario de forma
+              sencilla.
+            </p>
           </div>
-          <button class="button button-primary" id="add-item-button" type="button">
+          <button
+            class="button button-primary"
+            id="add-item-button"
+            type="button"
+          >
             <span class="button-plus" aria-hidden="true">+</span>
             <span class="Prenda">Nueva Prenda</span>
           </button>
@@ -79,17 +120,26 @@
         <section class="stats-grid" aria-label="Resumen del inventario">
           <article class="stat-card">
             <div class="stat-icon stat-icon-dark" aria-hidden="true">▤</div>
-            <div><p class="stat-label">Total de prendas</p><p class="stat-value" id="total-count">—</p></div>
+            <div>
+              <p class="stat-label">Total de prendas</p>
+              <p class="stat-value" id="total-count">—</p>
+            </div>
             <span class="stat-caption">en catálogo</span>
           </article>
           <article class="stat-card">
             <div class="stat-icon stat-icon-green" aria-hidden="true">↗</div>
-            <div><p class="stat-label">En exhibición</p><p class="stat-value" id="available-count">—</p></div>
+            <div>
+              <p class="stat-label">En exhibición</p>
+              <p class="stat-value" id="available-count">—</p>
+            </div>
             <span class="stat-caption">disponibles</span>
           </article>
           <article class="stat-card">
             <div class="stat-icon stat-icon-amber" aria-hidden="true">◷</div>
-            <div><p class="stat-label">Fuera de exhibición</p><p class="stat-value" id="unavailable-count">—</p></div>
+            <div>
+              <p class="stat-label">Fuera de exhibición</p>
+              <p class="stat-value" id="unavailable-count">—</p>
+            </div>
             <span class="stat-caption">sin stock</span>
           </article>
         </section>
@@ -104,8 +154,16 @@
 
           <div class="toolbar">
             <label class="search-box">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4"/></svg>
-              <input id="search-input" type="search" placeholder="Buscar una prenda…" autocomplete="off" />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m16 16 4 4" />
+              </svg>
+              <input
+                id="search-input"
+                type="search"
+                placeholder="Buscar una prenda…"
+                autocomplete="off"
+              />
             </label>
             <span class="result-count" id="result-count"></span>
           </div>
@@ -113,7 +171,6 @@
           <div class="notice" id="notice" role="alert" hidden></div>
           <div class="product-grid" id="product-grid" aria-live="polite"></div>
         </section>
-
       </main>
     </div>
 
@@ -124,20 +181,50 @@
             <p class="eyebrow">CATÁLOGO</p>
             <h2 id="dialog-title">Agregar prenda</h2>
           </div>
-          <button class="icon-button" id="close-dialog-button" type="button" aria-label="Cerrar">×</button>
+          <button
+            class="icon-button"
+            id="close-dialog-button"
+            type="button"
+            aria-label="Cerrar"
+          >
+            ×
+          </button>
         </div>
         <label class="form-field">
           <span>Nombre de la prenda</span>
-          <input name="prenda" type="text" minlength="2" maxlength="150" placeholder="Ej. Chaqueta oversize" required disabled />
+          <input
+            name="prenda"
+            type="text"
+            minlength="2"
+            maxlength="150"
+            placeholder="Ej. Chaqueta oversize"
+            required
+            disabled
+          />
         </label>
         <div class="form-row">
           <label class="form-field">
             <span>Talla</span>
-            <input name="talla" type="text" maxlength="20" placeholder="Ej. M" required disabled />
+            <input
+              name="talla"
+              type="text"
+              maxlength="20"
+              placeholder="Ej. M"
+              required
+              disabled
+            />
           </label>
           <label class="form-field">
             <span>Precio (COP)</span>
-            <input name="precio" type="number" min="1" step="any" placeholder="129000" required disabled />
+            <input
+              name="precio"
+              type="number"
+              min="1"
+              step="any"
+              placeholder="129000"
+              required
+              disabled
+            />
           </label>
         </div>
         <label class="form-field">
@@ -159,22 +246,68 @@
         </label>
         <p class="form-error" id="form-error" role="alert" hidden></p>
         <div class="dialog-actions">
-          <button class="button button-quiet" id="cancel-dialog-button" type="button">Cancelar</button>
-          <button class="button button-primary" id="save-item-button" type="submit">Guardar prenda</button>
+          <button
+            class="button button-quiet"
+            id="cancel-dialog-button"
+            type="button"
+          >
+            Cancelar
+          </button>
+          <button
+            class="button button-primary"
+            id="save-item-button"
+            type="submit"
+          >
+            Guardar prenda
+          </button>
         </div>
       </form>
     </dialog>
 
-    <dialog class="image-preview-dialog" id="image-preview-dialog" aria-labelledby="image-preview-title">
-      <h2 class="sr-only" id="image-preview-title">Vista previa de la imagen</h2>
+    <dialog
+      class="image-preview-dialog"
+      id="image-preview-dialog"
+      aria-labelledby="image-preview-title"
+    >
+      <h2 class="sr-only" id="image-preview-title">
+        Vista previa de la imagen
+      </h2>
       <button
         class="icon-button image-preview-close"
         id="close-image-preview-button"
         type="button"
         aria-label="Cerrar vista previa"
-      >×</button>
+      >
+        ×
+      </button>
       <img class="image-preview-image" id="image-preview-image" alt="" />
       <p class="image-preview-caption" id="image-preview-caption"></p>
     </dialog>
+
+    <!-- ========================================================= -->
+    <!-- SECCIÓN DE INTEROPERABILIDAD: CONSUMO DE API EXTERNA      -->
+    <!-- ========================================================= -->
+    <section id="seccion-aliados" class="seccion-externa">
+      <div class="encabezado-aliados">
+        <div>
+          <span class="badge-externo">API Externa Conectada</span>
+          <h2>Servicios Recomendados (Empresa Aliada)</h2>
+          <p>
+            Información sincronizada en tiempo real desde el servidor público de
+            nuestro aliado comercial.
+          </p>
+        </div>
+        <button id="btn-recargar-aliados" class="btn-secundario" type="button">
+          Actualizar Aliados
+        </button>
+      </div>
+
+      <!-- Indicador de carga independiente para el servidor externo -->
+      <div id="estado-aliados" class="mensaje-estado">
+        Conectando con el servidor externo del aliado...
+      </div>
+      <!-- Cuadrícula donde JavaScript renderizará las tarjetas externas -->
+      <div id="contenedor-aliados" class="grid-tarjetas"></div>
+    </section>
   </body>
 </html>
