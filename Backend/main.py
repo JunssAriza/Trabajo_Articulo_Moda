@@ -23,9 +23,9 @@ app = FastAPI(
 # Configuración de CORS para permitir conexión con clientes Frontend (React, Angular, etc.)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
-    allow_methods=["*"],
+    allow_origins=["*"], # Permite peticiones desde cualquier dominio (Vercel propio y aliado) 
+    allow_credentials=False, # Debe ser False cuando allow_origins es ["*"] 
+    allow_methods=["*"],  # Permite GET, POST, PUT, DELETE 
     allow_headers=["*"],
 )
 
